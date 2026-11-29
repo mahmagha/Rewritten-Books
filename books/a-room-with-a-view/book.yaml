@@ -1,0 +1,15 @@
+title: "A Room with a View"
+author: "E. M. Forster"
+lang: en-GB
+babel-lang: british
+date: "1908"
+publisher: "Public Domain Library"
+identifier:
+  - scheme: URL
+    text: "https://www.gutenberg.org/ebooks/2641"
+rights: "Public domain. Text from Project Gutenberg eBook #2641."
+description: "E. M. Forster's novel, two parts and twenty chapters."
+# build settings
+documentclass: book
+classoption: [twoside,openany,10pt]
+geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"

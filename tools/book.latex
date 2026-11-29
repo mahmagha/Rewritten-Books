@@ -54,7 +54,7 @@ $if(reading)$\pdfinfo{/Title ($title-meta$) /Author ($author-meta$)}$endif$
   {\centering\rule{1.9in}{0.4pt}\par\vspace{1.0em}%
    {\normalfont\Large\scshape\MakeLowercase{#1}\par}}%
   \ornamentrule}
-\def\@makeschapterhead#1{\markboth{#1}{#1}\@makechapterhead{#1}}
+\def\@makeschapterhead#1{\chaptermark{#1}\@makechapterhead{#1}}
 \renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
   \thispagestyle{chapterfirst}\global\@topnum\z@\@afterindentfalse\secdef\@chapter\@schapter}
 %% first paragraph after a heading: no indent (standard book practice)
@@ -71,7 +71,11 @@ $if(reading)$\pdfinfo{/Title ($title-meta$) /Author ($author-meta$)}$endif$
   \fancyhead[CO]{\footnotesize\scshape\MakeLowercase{\leftmark}}%
   \fancyfoot[C]{\small\thepage}}
 \pagestyle{main}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\makeatletter
+\def\@headshort#1. #2\relax{#1}
+\renewcommand{\chaptermark}[1]{\settowidth{\@tempdima}{\footnotesize\scshape\MakeLowercase{#1}}%
+  \ifdim\@tempdima>\textwidth\markboth{\@headshort #1. \relax}{\@headshort #1. \relax}\else\markboth{#1}{#1}\fi}
+\makeatother
 \makeatletter
 \renewcommand\tableofcontents{\chapter*{Contents}\markboth{Contents}{Contents}\@starttoc{toc}}
 \renewcommand*\l@chapter[2]{\vskip 0.35em\noindent #1\dotfill #2\par}

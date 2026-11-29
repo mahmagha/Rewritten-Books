@@ -57,6 +57,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | Dracula | Bram Stoker | 345 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 390 pp |
 | The Picture of Dorian Gray | Oscar Wilde | 174 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 213 pp |
 | The Great Gatsby | F. Scott Fitzgerald | 64317 | built | 5.5 x 8.5 in, gutter band min 0.375 in, inside margin 0.750in, 143 pp |
+| A Room with a View | E. M. Forster | 2641 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 201 pp |
 
 ## KDP print PDF
 

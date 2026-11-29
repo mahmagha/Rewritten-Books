@@ -133,3 +133,16 @@ def titlecase_roman(s):
     """'CHAPTER XXXVIII' -> 'Chapter XXXVIII'"""
     w, r = s.split(' ', 1)
     return w.capitalize() + ' ' + r
+
+def peel(sections, sep='. '):
+    """Move the first non-blank line of each section into its title: ('Chapter I', ['', 'The Bertolini', ...]) -> 'Chapter I. The Bertolini'."""
+    out = []
+    for t, lines in sections:
+        k = next((i for i, l in enumerate(lines) if l.strip()), None)
+        if k is not None and t.startswith(('Chapter', 'I', 'V', 'X')) and lines[k].strip():
+            e = k
+            while e < len(lines) and lines[e].strip(): e += 1      # a title may run over several lines
+            out.append((t + sep + ' '.join(l.strip() for l in lines[k:e]), lines[e:]))
+        else:
+            out.append((t, lines))
+    return out
