@@ -1,0 +1,15 @@
+title: "The Picture of Dorian Gray"
+author: "Oscar Wilde"
+lang: en-GB
+babel-lang: british
+date: "1891"
+publisher: "Public Domain Library"
+identifier:
+  - scheme: URL
+    text: "https://www.gutenberg.org/ebooks/174"
+rights: "Public domain. Text from Project Gutenberg eBook #174."
+description: "Oscar Wilde's novel, twenty-chapter text with the preface."
+# build settings
+documentclass: book
+classoption: [twoside,openany,10pt]
+geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"

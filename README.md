@@ -55,6 +55,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | Jane Eyre | Charlotte Brontë | 1260 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 495 pp |
 | Great Expectations | Charles Dickens | 1400 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 494 pp |
 | Dracula | Bram Stoker | 345 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 390 pp |
+| The Picture of Dorian Gray | Oscar Wilde | 174 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 213 pp |
 
 ## KDP print PDF
 
