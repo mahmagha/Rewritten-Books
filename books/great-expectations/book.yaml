@@ -1,0 +1,15 @@
+title: "Great Expectations"
+author: "Charles Dickens"
+lang: en-GB
+babel-lang: british
+date: "1861"
+publisher: "Public Domain Library"
+identifier:
+  - scheme: URL
+    text: "https://www.gutenberg.org/ebooks/1400"
+rights: "Public domain. Text from Project Gutenberg eBook #1400."
+description: "Charles Dickens's novel, 1867 edition text, 59 chapters."
+# build settings
+documentclass: book
+classoption: [twoside,openany,10pt]
+geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"

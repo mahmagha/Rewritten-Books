@@ -25,7 +25,8 @@ def drop_bracketed(text, opener):
     return ''.join(out)
 
 def italics(t):
-    return re.sub(r'(?<![A-Za-z*])_([^_]+?)_', r'*\1*', t)
+    t = re.sub(r'(?<![A-Za-z*])_([^_]+?)_', r'*\1*', t)
+    return re.sub(r'(?<=\w)_([^_\s]+?)_', r'*\1*', t)
 
 def words(t):
     t = t.replace('--', ' ').replace('—', ' ').replace('–', ' ')
