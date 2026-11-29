@@ -1,0 +1,32 @@
+\documentclass[$if(classoption)$$for(classoption)$$classoption$$sep$,$endfor$$endif$]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[$geometry$]{geometry}
+\usepackage[$babel-lang$]{babel}
+\usepackage{url}
+\pdfinfo{/Title ($title-meta$) /Author ($author-meta$)}
+\providecommand{\hypertarget}[2]{#2}
+\providecommand{\href}[2]{#2}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{3em}
+\pagestyle{plain}
+$for(header-includes)$
+$header-includes$
+$endfor$
+\title{$title$$if(subtitle)$\\[0.6em]\large $subtitle$$endif$}
+\author{$for(author)$$author$$sep$ \and $endfor$}
+\date{$date$}
+\begin{document}
+\frontmatter
+\maketitle
+$if(toc)$
+\tableofcontents
+$endif$
+\mainmatter
+$body$
+\end{document}
