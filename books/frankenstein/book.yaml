@@ -12,6 +12,6 @@ rights: "Public domain. Text from Project Gutenberg eBook #84."
 description: "Mary Shelley's novel, 1831 text, as Walton's letters and 24 chapters."
 # build settings
 documentclass: book
-classoption: [oneside, 11pt]
+classoption: [twoside,openany,10pt]
 geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"
 
