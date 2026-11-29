@@ -1,0 +1,15 @@
+title: "Pride and Prejudice"
+author: "Jane Austen"
+lang: en-GB
+babel-lang: british
+date: "1813"
+publisher: "Public Domain Library"
+identifier:
+  - scheme: URL
+    text: "https://www.gutenberg.org/ebooks/1342"
+rights: "Public domain. Text from Project Gutenberg eBook #1342."
+description: "Jane Austen's novel, from the 1894 illustrated edition with Saintsbury's preface, 61 chapters."
+# build settings
+documentclass: book
+classoption: [twoside,openany,10pt]
+geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"
