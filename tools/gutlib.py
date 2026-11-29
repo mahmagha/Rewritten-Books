@@ -49,6 +49,9 @@ def convert(blk, indent='verse', preface_italic_split=False):
     Underscore italics become *italics*; '--' becomes an em dash. Words are never changed."""
     paras, cur = [], []
     for l in blk:
+        if re.match(r'^\s*(\*\s+){3,}\*\s*$', l):          # a row of asterisks is a scene break
+            if cur: paras.append(cur); cur = []
+            paras.append(['* * * * *']); continue
         if l.strip() == '':
             if cur: paras.append(cur); cur = []
         else:
@@ -56,17 +59,39 @@ def convert(blk, indent='verse', preface_italic_split=False):
                 paras.append(cur); cur = []
             cur.append(l.rstrip())
     if cur: paras.append(cur)
-    out = []
+    # underscore italics: toggle on each '_', carried across paragraphs (closed and reopened at paragraph edges)
+    state = False; np = []
     for p in paras:
-        ind = lambda l: len(l) - len(l.lstrip(' '))
-        if indent and (all(ind(l) >= 1 for l in p) or (len(p) > 1 and any(ind(l) >= 2 for l in p) and sum(ind(l) >= 2 for l in p) >= len(p) // 3 and indent == 'verse')):
-            m = min(len(l) - len(l.lstrip(' ')) for l in p)
-            if indent == 'verse':
-                out.append('\n'.join('| ' + ' ' * (len(l) - len(l.lstrip(' ')) - m) + italics(dashes(l.strip())) for l in p))
-            else:
-                out.append('\n'.join('> ' + italics(dashes(l.strip())) for l in p))
+        t = '\n'.join(p)
+        if p == ['* * * * *']: np.append(p); continue
+        t = re.sub(r'_\{([^}]*)\}', r'~\1~', t); t = re.sub(r'\^\{([^}]*)\}', r'^\1^', t)
+        o = ('*' if state else '')
+        for ch in t:
+            if ch == '_': o += '*'; state = not state
+            else: o += ch
+        if state: o += '*'
+        np.append(o.split('\n'))
+    if state: print('WARNING: italics left open at end of section')
+    paras = np
+    out = []
+    ind = lambda l: len(l) - len(l.lstrip(' '))
+    for p in paras:
+        if p == ['* * * * *']:
+            out.append('* * * * *'); continue
+        mode = None
+        if indent and all(ind(l) >= 1 for l in p):
+            mode = indent
+            if indent == 'auto':
+                mode = 'quote' if max(len(l.strip()) for l in p) > 52 and len({ind(l) for l in p}) == 1 else 'verse'
+        elif indent in ('verse', 'auto') and len(p) > 1 and any(ind(l) >= 2 for l in p) and sum(ind(l) >= 2 for l in p) >= len(p) // 3:
+            mode = 'verse'
+        if mode == 'verse':
+            m = min(ind(l) for l in p)
+            out.append('\n'.join('| ' + ' ' * (ind(l) - m) + dashes(l.strip()) for l in p))
+        elif mode == 'quote':
+            out.append('\n'.join('> ' + dashes(l.strip()) for l in p))
         else:
-            out.append(italics(dashes('\n'.join(p))))
+            out.append(dashes('\n'.join(p)))
     return '\n\n'.join(out).strip('\n')
 
 def write_book(slug, sections, front, body_lines=None, indent='verse', preface_italic=()):

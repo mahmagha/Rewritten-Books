@@ -54,6 +54,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | Pride and Prejudice | Jane Austen | 1342 | built  | 5.5 x 8.5 in, 301-500 pp band (0.625 in min), inside margin 1.0 in, 366 pp |
 | Jane Eyre | Charlotte Brontë | 1260 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 495 pp |
 | Great Expectations | Charles Dickens | 1400 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 494 pp |
+| Dracula | Bram Stoker | 345 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 390 pp |
 
 ## KDP print PDF
 

@@ -1,0 +1,15 @@
+title: "Dracula"
+author: "Bram Stoker"
+lang: en-GB
+babel-lang: british
+date: "1897"
+publisher: "Public Domain Library"
+identifier:
+  - scheme: URL
+    text: "https://www.gutenberg.org/ebooks/345"
+rights: "Public domain. Text from Project Gutenberg eBook #345."
+description: "Bram Stoker's novel, 1897 text, 27 chapters with the prefatory note and closing note."
+# build settings
+documentclass: book
+classoption: [twoside,openany,10pt]
+geometry: "paperwidth=5.5in,paperheight=8.5in,margin=0.85in"
