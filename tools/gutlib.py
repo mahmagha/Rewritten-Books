@@ -3,7 +3,7 @@ import re, collections
 
 def load(path):
     t = open(path, encoding='utf-8').read().lstrip('\ufeff').replace('\r\n', '\n')
-    s = re.search(r'\*\*\* START OF.*?\*\*\*\n', t)
+    s = re.search(r'\*\*\* START OF.*?\*\*\*[ ]*\n', t, re.S)
     e = re.search(r'\*\*\* END OF', t)
     return t[s.end():e.start()]
 

@@ -1,0 +1,6 @@
+body{font-family:Georgia,serif;line-height:1.55;max-width:38em;margin:2em auto;padding:0 1em}
+h1{text-align:center;margin:2.5em 0 1em;page-break-before:always}
+h1.title{page-break-before:avoid}
+p{margin:0 0 .8em;text-align:justify}
+.line-block{margin:1em 2em;font-style:normal}
+nav#TOC{page-break-after:always}

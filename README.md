@@ -59,6 +59,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | The Great Gatsby | F. Scott Fitzgerald | 64317 | built | 5.5 x 8.5 in, gutter band min 0.375 in, inside margin 0.750in, 143 pp |
 | A Room with a View | E. M. Forster | 2641 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 201 pp |
 | The Time Machine | H. G. Wells | 35 | built | 5.5 x 8.5 in, gutter band min 0.375 in, inside margin 0.750in, 92 pp |
+| The Adventures of Sherlock Holmes | Arthur Conan Doyle | 1661 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 271 pp |
 
 ## KDP print PDF
 
