@@ -52,6 +52,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | --- | --- | --- | --- | --- |
 | Frankenstein | Mary Shelley | 84 | built | 5.5 x 8.5 in, 151-300 pp band (0.5 in min), inside margin 0.875 in, 206 pp |
 | Pride and Prejudice | Jane Austen | 1342 | built  | 5.5 x 8.5 in, 301-500 pp band (0.625 in min), inside margin 1.0 in, 366 pp |
+| Jane Eyre | Charlotte Brontë | 1260 | built | 5.5 x 8.5 in, gutter band min 0.625 in, inside margin 1.000in, 495 pp |
 
 ## KDP print PDF
 

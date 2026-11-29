@@ -46,14 +46,14 @@ echo "== PDF (KDP print, pdfLaTeX)"
 band=0.375; tmp="$(mktemp -d)"
 for i in 1 2 3 4 5; do
   inner="$(inner_for $band)"
-  latex_pdf "$tmp/p.pdf" "$inner" -V printnote="Printed with an inside margin of $inner and 0.625in outside margin."
+  latex_pdf "$tmp/p.pdf" "$inner" -V printnote="Printed with an inside margin of $inner and $(python3 -c "print('%.3f' % (5.5 - $TEXTW - ${inner%in}))")in outside margin."
   pages=$(pdfinfo "$tmp/p.pdf" | awk '/^Pages:/{print $2}')
   need=$(band_for "$pages")
   echo "   pass $i: $pages pages, gutter band min $need in, inside margin used $inner"
   if python3 -c "import sys; sys.exit(0 if float('$need')<=float('$band') else 1)"; then break; fi
   band=$need
 done
-cp "$tmp/p.pdf" "$OUT/$NAME-print.pdf"; cp "$tmp/p.log" "$tmp/p.log.keep"
+cp "$tmp/p.pdf" "$OUT/$NAME-print.pdf"; cp "$tmp/p.log" "$OUT/$NAME-print.log"
 python3 "$ROOT/tools/check_kdp.py" "$OUT/$NAME-print.pdf" "$need"
 python3 "$ROOT/tools/check_typo.py" "$OUT/$NAME-print.pdf" "$tmp/p.log"
 ls -l "$OUT/$NAME".{pdf,epub,html} "$OUT/$NAME-print.pdf"
