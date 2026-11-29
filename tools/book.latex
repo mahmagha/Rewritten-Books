@@ -6,6 +6,9 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{textcomp}
+\DeclareUnicodeCharacter{200A}{\hspace{0.08em}}\DeclareUnicodeCharacter{2009}{\hspace{0.17em}}
+\DeclareUnicodeCharacter{2002}{\hspace{0.5em}}\DeclareUnicodeCharacter{2003}{\hspace{1em}}
+\DeclareUnicodeCharacter{202F}{\nobreakspace}\DeclareUnicodeCharacter{2005}{\hspace{0.25em}}\DeclareUnicodeCharacter{2006}{\hspace{0.17em}}
 \usepackage{tgpagella}            % TeX Gyre Pagella (Palatino-style), Type 1, embedded
 \usepackage[$babel-lang$]{babel}
 \usepackage{fancyhdr}
@@ -33,7 +36,7 @@ $if(reading)$\pdfinfo{/Title ($title-meta$) /Author ($author-meta$)}$endif$
 %% line breaking and hyphenation (British patterns via babel)
 \pretolerance=100 \tolerance=800 \hbadness=1500
 \hyphenpenalty=60 \exhyphenpenalty=60
-\doublehyphendemerits=1000000 \finalhyphendemerits=50000 \adjdemerits=10000
+\doublehyphendemerits=10000000 \finalhyphendemerits=50000 \adjdemerits=10000
 \brokenpenalty=1000 \lefthyphenmin=2 \righthyphenmin=3
 %% scene break: ornament, then no indent
 \makeatletter

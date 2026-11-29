@@ -49,7 +49,7 @@ def convert(blk, indent='verse', preface_italic_split=False):
     Underscore italics become *italics*; '--' becomes an em dash. Words are never changed."""
     paras, cur = [], []
     for l in blk:
-        if re.match(r'^\s*(\*\s+){3,}\*\s*$', l):          # a row of asterisks is a scene break
+        if re.match(r'^\s*(\*\s+){3,}\*\s*$', l) or re.match(r'^\s*-{20,}\s*$', l):          # a row of asterisks is a scene break
             if cur: paras.append(cur); cur = []
             paras.append(['* * * * *']); continue
         if l.strip() == '':
@@ -115,8 +115,9 @@ def write_book(slug, sections, front, body_lines=None, indent='verse', preface_i
     left = len(re.findall('_', '\n'.join(allout)))
     print('stray underscores in output:', left)
 
+INDENT_OVERRIDE = {}
 def sec_indent(title, indent):
-    return indent
+    return INDENT_OVERRIDE.get(title, indent)
 
 def by_heads(lines, pat, titler, stop=None):
     """Split lines at each line matching pat; titler(match) gives the heading text. stop = index to end at."""
