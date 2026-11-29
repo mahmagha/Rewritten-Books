@@ -68,3 +68,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 Requirements read from KDP's Paperback Submission Guidelines (kdp.amazon.com/en_US/help/topic/G201857950) on 29 Nov 2026: fonts embedded; no crop or trim marks, bookmarks, annotations or comments; minimum 24 pages; text at least 7 pt; no bleed, so outside margin at least 0.25 in; inside (gutter) margin by page count: 24-150 pp 0.375 in, 151-300 pp 0.5 in, 301-500 pp 0.625 in, 501-700 pp 0.75 in, 701-828 pp 0.875 in.
 
 `build.sh` builds the print PDF, reads its page count, looks up the band and rebuilds until the band and the margin agree. The inside margin is the band minimum plus 0.375 in. Text block is fixed at 4.0 in wide (60 to 70 characters per line at 10 pt on 12.5 pt leading), so the outside margin is what is left (5.5 - 4.0 - inside). Top 0.8 in, bottom 0.95 in. Running heads and page numbers sit in the margins, outside the text block, never closer than 0.46 in to any edge. `tools/check_kdp.py` then checks trim size, embedded fonts, encryption, and the ink-to-edge distance on every page, and the build prints PASS or FAIL.
+
+## Hebrew and Greek (Moby-Dick)
+
+Moby-Dick's Etymology has Hebrew and Greek words, so that book has an `engine-xelatex` marker and builds with XeLaTeX (`tools/book-xe.latex`, same page design, trim and margins as `tools/book.latex`; `tools/hebgreek.lua` switches fonts for Hebrew and Greek runs; Noto Serif Hebrew for Hebrew, TeX Gyre Pagella for Greek). Run `tools/setup-xelatex.sh` once on a machine that has xetex but no xelatex format.
