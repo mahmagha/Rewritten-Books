@@ -1,0 +1,130 @@
+%% Shared book template for the library (pandoc -> XeLaTeX variant: books with Hebrew or Greek).
+%% 5.5 x 8.5 in trim. Text block, headings, running heads and folios are the same
+%% for every book; only the inside margin changes with the KDP page-count band
+%% (build.sh passes it as $innermargin$ and re-runs until page count and band agree).
+\documentclass[$if(classoption)$$for(classoption)$$classoption$$sep$,$endfor$$endif$]{book}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]   % OpenType; Greek and Hebrew from the fonts below
+\newfontfamily\hebfont{Noto Serif Hebrew}[Script=Hebrew]
+\newfontfamily\grkfont{TeX Gyre Pagella}[Script=Greek]
+\newcommand{\hebrew}[1]{{\hebfont\beginR #1\endR}}
+\newcommand{\greek}[1]{{\grkfont #1}}
+\usepackage{textcomp}
+\TeXXeTstate=1
+$if(reading)$\AtBeginDocument{\special{pdf:docinfo << /Title ($title-meta$) /Author ($author-meta$) >>}}$endif$
+\usepackage[$babel-lang$]{babel}
+\usepackage{fancyhdr}
+\usepackage{pifont}
+\usepackage{url}
+\usepackage[paperwidth=5.5in,paperheight=8.5in,
+  inner=$innermargin$,textwidth=$textwidth$,top=0.80in,bottom=0.95in,
+  headheight=12pt,headsep=0.22in,footskip=0.42in]{geometry}
+\providecommand{\hypertarget}[2]{#2}
+\providecommand{\href}[2]{#2}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{0}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10}{12.5}%
+  \abovedisplayskip 10\p@ \belowdisplayskip \abovedisplayskip}
+\renewcommand\small{\@setfontsize\small{9}{11.5}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{8}{10}}
+\makeatother
+\normalsize
+%% line breaking and hyphenation (British patterns via babel)
+\pretolerance=100 \tolerance=800 \hbadness=1500
+\hyphenpenalty=60 \exhyphenpenalty=60
+\doublehyphendemerits=10000000 \finalhyphendemerits=50000 \adjdemerits=10000
+\brokenpenalty=1000 \lefthyphenmin=2 \righthyphenmin=3
+%% scene break: ornament, then no indent
+\makeatletter
+\newcommand{\scenebreak}{\par\addvspace{0.7em}{\centering\small\ding{167}\par}\addvspace{0.7em}\@afterindentfalse\@afterheading}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+
+%% ---- chapter openers: sink, rule, small-caps title, rule with ornament ----
+\newcommand{\ornamentrule}{\par\nobreak\vspace{0.7em}%
+  {\centering\rule[0.35ex]{0.9in}{0.4pt}\hspace{0.5em}{\small\ding{167}}\hspace{0.5em}\rule[0.35ex]{0.9in}{0.4pt}\par}\vspace{2.4em}}
+\makeatletter
+\def\@makechapterhead#1{\vspace*{0.9in}%
+  {\centering\rule{1.9in}{0.4pt}\par\vspace{1.0em}%
+   {\normalfont\Large\scshape\MakeLowercase{#1}\par}}%
+  \ornamentrule}
+\def\@makeschapterhead#1{\chaptermark{#1}\@makechapterhead{#1}}
+\renewcommand\chapter{\if@openright\cleardoublepage\else\clearpage\fi
+  \thispagestyle{chapterfirst}\global\@topnum\z@\@afterindentfalse\secdef\@chapter\@schapter}
+%% first paragraph after a heading: no indent (standard book practice)
+\@afterindentfalse
+\makeatother
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{2.2ex plus .4ex}{1.3ex plus .2ex}{\normalfont\centering\normalsize\scshape}}
+\makeatother
+%% ---- running heads and folios (all inside the margins, outside the text block) ----
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\thepage}}
+\fancypagestyle{chapterfirst}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\thepage}}
+\fancypagestyle{main}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[CE]{\footnotesize\scshape\MakeLowercase{$title$}}%
+  \fancyhead[CO]{\footnotesize\scshape\MakeLowercase{\leftmark}}%
+  \fancyfoot[C]{\small\thepage}}
+\pagestyle{main}
+\makeatletter
+\def\@headshort#1. #2\relax{#1}
+\renewcommand{\chaptermark}[1]{\settowidth{\@tempdima}{\footnotesize\scshape\MakeLowercase{#1}}%
+  \ifdim\@tempdima>\textwidth\markboth{\@headshort #1. \relax}{\@headshort #1. \relax}\else\markboth{#1}{#1}\fi}
+\makeatother
+\makeatletter
+\renewcommand\tableofcontents{\chapter*{Contents}\markboth{Contents}{Contents}\@starttoc{toc}}
+\renewcommand*\l@chapter[2]{\vskip 0.35em\noindent #1\dotfill #2\par}
+\makeatother
+
+%% ---- verse, quotations, epigraphs, letters ----
+\makeatletter
+\renewenvironment{verse}{\let\\=\@centercr\list{}{\itemsep\z@\itemindent-1.5em\listparindent\itemindent
+  \rightmargin\leftmargin\advance\leftmargin 1.5em}\item\relax}{\endlist}
+\renewenvironment{quote}{\list{}{\leftmargin1.4em\rightmargin1.4em}\item\relax\small}{\endlist}
+\makeatother
+\newenvironment{epigraph}{\begin{flushright}\begin{minipage}{0.75\linewidth}\small\itshape}{\end{minipage}\end{flushright}\vspace{1.5em}}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+%% half title
+\vspace*{1.6in}
+{\centering{\Large\scshape\MakeLowercase{$title$}}\par}
+\clearpage
+%% title page
+\thispagestyle{empty}
+\vspace*{1.2in}
+{\centering
+{\fontsize{22}{26}\selectfont\scshape\MakeLowercase{$title$}\par}
+$if(subtitle)$\vspace{0.6em}{\large\itshape $subtitle$\par}$endif$
+\vspace{1.4em}\rule{0.9in}{0.4pt}\hspace{0.5em}{\small\ding{167}}\hspace{0.5em}\rule{0.9in}{0.4pt}\par
+\vspace{1.4em}{\large\scshape\MakeLowercase{$for(author)$$author$$sep$ and $endfor$}\par}
+\vfill{\small $publisher$\par}\vspace{0.6in}}
+\clearpage
+%% copyright page
+\thispagestyle{empty}
+\vspace*{\fill}
+{\footnotesize\noindent $title$$if(subtitle)$, $subtitle$$endif$, by $for(author)$$author$$sep$ and $endfor$.\par
+\vspace{0.5em}\noindent $rights$\par
+\vspace{0.5em}\noindent Source: $for(identifier)$$identifier.text$$endfor$\par
+\vspace{0.5em}\noindent Set in TeX Gyre Pagella. Trim size 5.5 x 8.5 in. $if(printnote)$$printnote$$endif$\par}
+\clearpage
+\pagestyle{main}
+$if(toc)$
+\tableofcontents
+\clearpage
+$endif$
+\mainmatter
+$body$
+\end{document}

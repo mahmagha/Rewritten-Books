@@ -99,13 +99,13 @@ def write_book(slug, sections, front, body_lines=None, indent='verse', preface_i
     out = pathlib.Path('books') / slug / 'src'
     out.mkdir(parents=True, exist_ok=True)
     for f in out.glob('*.md'): f.unlink()
-    (out / '00-front-matter.md').write_text(front.strip() + '\n', encoding='utf-8')
+    (out / '000-front-matter.md').write_text(front.strip() + '\n', encoding='utf-8')
     allsrc, allout = [], []
     for n, (title, lines, unnum) in enumerate(sections, 1):
         md = convert(lines, sec_indent(title, indent), title in preface_italic)
         slug_t = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:40]
         suf = ' {.unnumbered}' if unnum else ''
-        (out / f'{n:02d}-{slug_t}.md').write_text(f'# {title}{suf}\n\n{md}\n', encoding='utf-8')
+        (out / f'{n:03d}-{slug_t}.md').write_text(f'# {title}{suf}\n\n{md}\n', encoding='utf-8')
         allsrc.append('\n'.join(lines)); allout.append(md)
     na, nb, miss, extra = compare('\n'.join(allsrc), '\n'.join(allout))
     print(f'{len(sections)} sections; section words source {na} output {nb}; lost {dict(list(miss.items())[:10])}; added {dict(list(extra.items())[:10])}')

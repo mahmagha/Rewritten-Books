@@ -1,0 +1,3 @@
+#!/bin/sh
+# XeLaTeX wrapper for Debian's TeX Live, which ships xetex but no xelatex format. Run tools/setup-xelatex.sh once.
+TEXFORMATS=$HOME/texmf/web2c: exec xetex -fmt=xelatex "$@"

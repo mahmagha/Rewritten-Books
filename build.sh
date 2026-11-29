@@ -6,6 +6,7 @@ BOOK="${1:?usage: ./build.sh books/<name>}"
 BOOK="${BOOK%/}"
 NAME="$(basename "$BOOK")"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
+export PATH="$ROOT/tools:$PATH"   # tools/xelatex wrapper (books with engine-xelatex)
 OUT="$ROOT/dist"; mkdir -p "$OUT"
 cd "$ROOT/$BOOK" 2>/dev/null || cd "$BOOK"
 SRC=(src/*.md)                       # numeric prefixes give reading order
@@ -25,10 +26,12 @@ pandoc "${SRC[@]}" "${COMMON[@]}" --css="$CSS" --epub-chapter-level=1 "${EXTRA[@
 TEXTW=4.0   # text block width in inches, fixed for every book (60-70 characters per line, measured)
 latex_pdf() { # $1 output pdf, $2 inner margin, $3.. extra pandoc args. Keeps the LaTeX log next to the PDF as .log
   local o="$1" inner="$2"; shift 2; local d; d="$(mktemp -d)"
-  pandoc "${SRC[@]}" "${COMMON[@]}" --lua-filter="$ROOT/tools/verse.lua" -s \
-    --template="$ROOT/tools/book.latex" --top-level-division=chapter \
+  local tpl="$ROOT/tools/book.latex" eng=pdflatex xf=()
+  if [ -f engine-xelatex ]; then tpl="$ROOT/tools/book-xe.latex"; eng=xelatex; xf=(--lua-filter="$ROOT/tools/hebgreek.lua" -t latex-smart); fi
+  pandoc "${SRC[@]}" "${COMMON[@]}" --lua-filter="$ROOT/tools/verse.lua" "${xf[@]}" -s \
+    --template="$tpl" --top-level-division=chapter \
     -V innermargin="$inner" -V textwidth="${TEXTW}in" "$@" -o "$d/book.tex"
-  ( cd "$d" && for r in 1 2; do pdflatex -interaction=nonstopmode -halt-on-error book.tex >/dev/null || { tail -30 book.log >&2; exit 1; }; done )
+  ( cd "$d" && for r in 1 2; do $eng -interaction=nonstopmode -halt-on-error book.tex >/dev/null || { tail -30 book.log >&2; exit 1; }; done )
   cp "$d/book.pdf" "$o"; cp "$d/book.log" "${o%.pdf}.log"
 }
 # KDP minimum inside (gutter) margin by page count (kdp.amazon.com, Paperback Submission Guidelines)
@@ -39,10 +42,10 @@ band_for() { local p=$1
 # our inside margin = KDP minimum + 0.375in of reading room, so no band is ever met only at its limit
 inner_for() { python3 -c "print('%.3fin' % ($1 + 0.375))"; }
 
-echo "== PDF (reading, pdfLaTeX)"
+echo "== PDF (reading)"
 latex_pdf "$OUT/$NAME.pdf" 0.875in -V reading=1
 
-echo "== PDF (KDP print, pdfLaTeX)"
+echo "== PDF (KDP print)"
 band=0.375; tmp="$(mktemp -d)"
 for i in 1 2 3 4 5; do
   inner="$(inner_for $band)"

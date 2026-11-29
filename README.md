@@ -61,6 +61,7 @@ The cleaner only removes the Gutenberg boilerplate, contents list and heading li
 | The Time Machine | H. G. Wells | 35 | built | 5.5 x 8.5 in, gutter band min 0.375 in, inside margin 0.750in, 92 pp |
 | The Adventures of Sherlock Holmes | Arthur Conan Doyle | 1661 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 271 pp |
 | The Souls of Black Folk | W. E. B. Du Bois | 408 | built | 5.5 x 8.5 in, gutter band min 0.5 in, inside margin 0.875in, 184 pp |
+| Moby-Dick; or, The Whale | Herman Melville | 2701 | built | 5.5 x 8.5 in, gutter band min 0.75 in, inside margin 1.125in, 640 pp |
 
 ## KDP print PDF
 
